@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Analiz Detayı – {{ analysis.title }}</h2>
+    <p><strong>Blog:</strong> {{ blog.title }}</p>
+    <p><strong>Yükleme Tarihi:</strong> {{ analysis.uploaded_at|date:"d.m.Y H:i" }}</p>
+    <p><strong>Tahmin Edilen Kategori:</strong> {{ analysis.categories }}</p>
+    <p><strong>Anahtar Kelimeler:</strong></p>
+    <ul>
+        {% for kw in keywords_list %}
+            <li>{{ kw }}</li>
+        {% endfor %}
+    </ul>
+  
+</div>
+{% endblock %}

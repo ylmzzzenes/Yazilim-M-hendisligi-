@@ -1,0 +1,120 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        
+        body {
+            background-color: #dffaf7; 
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .blog-card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-radius: 18px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero-banner {
+            background: linear-gradient(135deg, #1abc9c 0%, #16d9e3 100%);
+            color: white;
+            padding: 60px 30px;
+            border-radius: 25px;
+            margin-bottom: 50px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero-banner h1 {
+            font-size: 3rem;
+            font-weight: 600;
+        }
+
+        .hero-banner p {
+            font-size: 1.25rem;
+        }
+
+        .category-sidebar {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        h2 {
+            font-weight: 600;
+            color: #343a40;
+        }
+
+        .alert-info {
+            background-color: #e3f7ff;
+            color: #0d6efd;
+            font-weight: 500;
+        }
+
+        a {
+            text-decoration: none;
+        }
+    </style>
+{% endblock %}
+
+{% block title %}
+    Ana Sayfa
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="hero-banner text-center">
+        <h1>Hoş Geldin!</h1>
+        <p>Bin Sayfa, Bir Bakış – AI Özetlesin!</p>
+    </div>
+
+    <div class="row">
+       
+        <div class="col-lg-3 mb-4">
+            <div class="category-sidebar">
+                <h4 class="mb-3">Kategoriler</h4>
+                {% include 'partials/_categories.html' %}
+            </div>
+        </div>
+
+        
+        <div class="col-lg-9">
+            <h2 class="mb-4">Son Bloglar</h2>
+            <hr>
+
+            {% if bloglar %}
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    {% for blog in bloglar %}
+                        <div class="col d-flex">
+                            <div class="blog-card p-3 w-100">
+                                {% include 'blog/partials/_blog.html' %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+            <div class="alert alert-info d-flex align-items-center gap-2">
+                <i class="bi bi-info-circle"></i>
+                Henüz blog paylaşılmadı.
+            </div>
+            
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_files %}
+    <script src="{% static 'blog/js/script.js' %}"></script>
+{% endblock %}

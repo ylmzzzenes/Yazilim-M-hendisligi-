@@ -1,0 +1,163 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}
+    {{ blog.title }}
+{% endblock %}
+
+{% block css_files %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #dffaf7;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .card {
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+        }
+
+        .card-title {
+            font-weight: 600;
+            color: #1abc9c;
+        }
+
+        .btn-outline-primary {
+            border-color: #1abc9c;
+            color: #1abc9c;
+        }
+
+        .btn-outline-primary:hover {
+            background-color: #1abc9c;
+            color: white;
+        }
+
+        iframe {
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+    </style>
+{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-10">
+
+            <!-- BLOG KARTI -->
+            <div class="card shadow-sm border-0 p-3">
+                <div class="row g-0">
+                    <!-- Sol: Resim -->
+                    <div class="col-md-4">
+                        {% if blog.image %}
+                            <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="img-fluid rounded-start">
+                        {% else %}
+                            <img src="{% static 'blog/img/default.jpg' %}" class="img-fluid rounded-start" alt="PDF Özetleyici">
+                        {% endif %}
+                    </div>
+
+                    <!-- Sağ: İçerik -->
+                    <div class="col-md-8">
+                        <div class="card-body">
+                            <h3 class="card-title mb-3">{{ blog.title }}</h3>
+                            <p class="card-text">{{ blog.description|safe }}</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ✅ PDF Yükleme Formu -->
+            <div class="card shadow-sm border-0 p-3 mt-4">
+                <h4 class="mb-3 text-primary">Yeni PDF Yükle</h4>
+                <form method="POST" enctype="multipart/form-data">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="fileInput" class="form-label">PDF Dosyası Seç:</label>
+                        <input class="form-control" type="file" name="file" id="fileInput" accept=".pdf" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="titleInput" class="form-label">Başlık (İsteğe Bağlı):</label>
+                        <input class="form-control" type="text" name="title" id="titleInput">
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary">Yükle</button>
+                </form>
+            </div>
+
+            <!-- ✅ Yüklenen PDF'ler -->
+            <div class="card shadow-sm border-0 p-3 mt-4">
+                <h4 class="mb-3 text-success">Yüklenen PDF Dosyaları</h4>
+                {% if pdfs %}
+                    <ul class="list-group">
+                        {% for pdf in pdfs %}
+                            <li class="list-group-item d-flex justify-content-between align-items-start flex-column">
+                                <div class="w-100 mb-2">
+                                    {% if pdf.generated_summary_pdf %}
+                                        <strong>Özetlenmiş PDF:</strong>
+                                        <a href="{{ pdf.generated_summary_pdf.url }}" target="_blank">{{ pdf.title|default:"Özet PDF" }}</a>
+                                    {% else %}
+                                        <strong>Orijinal PDF:</strong>
+                                        <a href="{{ pdf.file.url }}" target="_blank">{{ pdf.title|default:"PDF Dosyası" }}</a>
+                                    {% endif %}
+                                    <br>
+                                    <small class="text-muted">{{ pdf.uploaded_at|date:"d.m.Y H:i" }}</small>
+                                </div>
+                                <form method="POST" action="{% url 'delete_pdf' pdf.id %}" onsubmit="return confirm('Bu PDF dosyasını silmek istediğinize emin misiniz?');">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Sil</button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                {% else %}
+                    <p class="text-muted">Bu bloga ait yüklenmiş PDF bulunmuyor.</p>
+                {% endif %}
+            </div>
+
+            <!-- ✅ Araç Türüne Göre İçerik -->
+            <div class="card shadow-sm border-0 p-3 mt-4">
+                {% if blog.tool_type == "summary" %}
+                    <h4 class="mb-3 text-info">PDF Özetleri</h4>
+                    {% for pdf in pdfs %}
+                        {% if pdf.summary_text %}
+                            <div class="mb-3">
+                                <strong>{{ pdf.title }}</strong><br>
+                                <p>{{ pdf.summary_text|linebreaks }}</p>
+                            </div>
+                        {% endif %}
+                    {% empty %}
+                        <p class="text-muted">Özet bulunamadı.</p>
+                    {% endfor %}
+
+                {% elif blog.tool_type == "analyze" %}
+                    <h4 class="mb-3 text-info">Anahtar Kelime & Kategori</h4>
+                    {% for pdf in pdfs %}
+                        {% if pdf.keywords or pdf.detected_category %}
+                            <div class="mb-3">
+                                <strong>{{ pdf.title }}</strong><br>
+                                <p><strong>Anahtar Kelimeler:</strong> {{ pdf.keywords }}</p>
+                                <p><strong>Kategori:</strong> {{ pdf.detected_category }}</p>
+                            </div>
+                        {% endif %}
+                    {% endfor %}
+                    {% if not pdfs %}
+                        <p class="text-muted">Analiz yapılmış PDF yok.</p>
+                    {% endif %}
+
+                {% elif blog.tool_type == "convert" %}
+                    <h4 class="mb-3 text-info">PDF to Word</h4>
+                    <p>Yüklenen dosyalar Word’e dönüştürülecek. Dönüşüm sonrası dosya bu alanda listelenecek.</p>
+
+                {% elif blog.tool_type == "history" %}
+                    <h4 class="mb-3 text-info">Geçmiş</h4>
+                    <p>Bu alanda daha önce yapılan işlemler listelenebilir.</p>
+
+                {% else %}
+                    <p class="text-muted">Bu blog için özel içerik tanımlanmamış.</p>
+                {% endif %}
+            </div>
+
+        </div>
+    </div>
+</div>
+{% endblock %}

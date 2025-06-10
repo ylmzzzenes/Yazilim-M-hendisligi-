@@ -1,0 +1,101 @@
+{% extends "base.html" %}
+
+{% block css_files %}
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #e0f7f5; 
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .pdf-card {
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 4px 16px rgba(26, 188, 156, 0.15);
+            padding: 20px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+
+        .pdf-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+        }
+
+        .pdf-card img {
+            max-height: 150px;
+            object-fit: contain;
+            width: 100%;
+            margin-bottom: 10px;
+            border-radius: 10px;
+        }
+
+        .category-sidebar {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 10px rgba(26, 188, 156, 0.15);
+        }
+
+        h2 {
+            font-weight: 600;
+            color: #1abc9c;
+        }
+
+        .alert-warning {
+            background-color: #d1f2eb;
+             color: #117964;
+            font-weight: 500;
+        }
+
+        .card-text {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+        }
+    </style>
+{% endblock %}
+
+{% block title %}
+    PDF'ler
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="row">
+      
+        <div class="col-lg-3 mb-4">
+            <div class="category-sidebar">
+                <h5 class="mb-3">Kategoriler</h5>
+                {% include 'partials/_categories.html' %}
+            </div>
+        </div>
+
+        
+        <div class="col-lg-9">
+            <h2 class="mb-4">PDF Listesi</h2>
+            <hr>
+
+            {% if bloglar|length %}
+                <div class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-4">
+                    {% for blog in bloglar %}
+                        <div class="col d-flex">
+                            <div class="pdf-card w-100">
+                                {% include 'blog/partials/_blog.html' %}
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="alert alert-warning">
+                    Henüz yüklenmiş bir PDF veya blog bulunmamaktadır.
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

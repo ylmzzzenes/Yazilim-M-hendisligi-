@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %} 
+<link rel="stylesheet" href="{% static 'account/css/style.css' %}">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css">
+
+<style>
+    body {
+        background: linear-gradient(135deg, #1abc9c, #16d9e3);
+        font-family: 'Poppins', sans-serif;
+        min-height: 100vh;
+    }
+
+    .register-wrapper {
+        min-height: calc(100vh - 80px); /* navbar yüksekliğini çıkar */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding-top: 30px;
+        padding-bottom: 30px;
+    }
+
+    .register-card {
+        background-color: #fff;
+        border-radius: 25px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15);
+        padding: 50px 40px;
+        max-width: 600px;
+        width: 100%;
+        animation: fadeIn 0.6s ease-in-out;
+    }
+
+    .register-card h1 {
+        font-size: 2.5rem;
+        color: #1abc9c;
+        font-weight: 700;
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    .form-label {
+        font-weight: 500;
+        color: #333;
+    }
+
+    .form-control {
+        border-radius: 12px;
+        padding: 10px 15px;
+    }
+
+    .btn-register {
+        background-color: #1abc9c;
+        color: white;
+        border-radius: 12px;
+        padding: 10px;
+        font-weight: 600;
+        transition: 0.3s ease;
+    }
+
+    .btn-register:hover {
+        background-color: #17a689;
+    }
+
+    .alert-danger {
+        background-color: #ffe6e6;
+        border-left: 5px solid #e74c3c;
+        color: #c0392b;
+        border-radius: 10px;
+        padding: 12px 16px;
+        font-weight: 500;
+    }
+
+    @keyframes fadeIn {
+        from { opacity: 0; transform: translateY(-20px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+</style>
+{% endblock %}
+
+{% block title %}Kayıt{% endblock %}
+
+{% block content %}
+<div class="register-wrapper">
+    <div class="register-card">
+        <h1><i class="bi bi-person-plus-fill me-2"></i> Kayıt Ol</h1>
+        <hr>
+
+        <form action="{% url 'Kayıt' %}" method="POST">
+            {% csrf_token %}
+            
+            {% if error %}
+            <div class="alert alert-danger mb-3">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label for="username" class="form-label">Kullanıcı Adı</label>
+                <input type="text" class="form-control" name="username" value="{{ username }}">
+            </div>
+
+            <div class="mb-3">
+                <label for="email" class="form-label">E-posta</label>
+                <input type="email" class="form-control" name="email" value="{{ email }}">
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="firstname" class="form-label">Ad</label>
+                    <input type="text" class="form-control" name="firstname" value="{{ firstname }}">
+                </div>
+                <div class="col">
+                    <label for="lastname" class="form-label">Soyad</label>
+                    <input type="text" class="form-control" name="lastname" value="{{ lastname }}">
+                </div>
+            </div>
+
+            <div class="row mb-3">
+                <div class="col">
+                    <label for="password" class="form-label">Şifre</label>
+                    <input type="password" class="form-control" name="password">
+                </div>
+                <div class="col">
+                    <label for="re-password" class="form-label">Şifre Tekrar</label>
+                    <input type="password" class="form-control" name="re-password">
+                </div>
+            </div>
+
+            <div class="d-grid mt-4">
+                <button type="submit" class="btn btn-register">Kayıt Ol</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_files %} 
+<script src="{% static 'account/js/script.js' %}"></script>
+{% endblock %}

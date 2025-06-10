@@ -1,0 +1,114 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block css_files %} 
+    <link rel="stylesheet" href="{% static 'account/css/style.css' %}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background: linear-gradient(135deg, #1abc9c, #16d9e3);
+            font-family: 'Poppins', sans-serif;
+            min-height: 100vh;
+        }
+
+        .login-wrapper {
+            min-height: calc(100vh - 80px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px 0;
+        }
+
+        .login-card {
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 40px 30px;
+            max-width: 500px;
+            width: 100%;
+            animation: fadeIn 0.6s ease-in-out;
+        }
+
+        .login-card h1 {
+            font-size: 2rem;
+            font-weight: 600;
+            color: #1abc9c;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            color: #333;
+        }
+
+        .form-control {
+            border-radius: 10px;
+        }
+
+        .btn-turquoise {
+            background-color: #1abc9c;
+            border: none;
+            color: white;
+            transition: 0.3s ease;
+            font-weight: 600;
+            border-radius: 10px;
+        }
+
+        .btn-turquoise:hover {
+            background-color: #17a689;
+        }
+
+        .alert-danger {
+            background-color: #ffe8e8;
+            border-left: 5px solid #e74c3c;
+            color: #c0392b;
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 500;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+{% endblock %}
+
+{% block title %}
+    Giriş
+{% endblock %}
+
+{% block content %}
+<div class="login-wrapper">
+    <div class="login-card">
+        <h1><i class="bi bi-box-arrow-in-right me-2"></i> Giriş Yap</h1>
+        <hr>
+
+        <form method="POST">
+            {% csrf_token %}
+            
+            {% if error %}
+            <div class="alert alert-danger mb-3">
+                {{ error }}
+            </div>
+            {% endif %}
+
+            <div class="mb-3">
+                <label for="username" class="form-label">Kullanıcı Adı</label>
+                <input type="text" class="form-control" name="username" placeholder="Kullanıcı adınızı girin">
+            </div>
+            <div class="mb-3">
+                <label for="password" class="form-label">Şifre</label>
+                <input type="password" class="form-control" name="password" placeholder="Şifrenizi girin">
+            </div>
+            <div class="d-grid">
+                <button type="submit" class="btn btn-turquoise">Giriş Yap</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block js_files %} 
+    <script src="{% static 'account/js/script.js' %}"></script>
+{% endblock %}

@@ -1,0 +1,65 @@
+{% load static %}
+<div class="card mb-4 shadow-sm border-0 rounded-4 blog-card h-100">
+    <div class="row g-0">
+        <div class="col-md-4">
+            {% if blog.image %}
+                <img src="{{ blog.image.url }}" alt="{{ blog.title }}" class="img-fluid rounded-start w-100 h-100 object-fit-cover">
+            {% else %}
+                <img src="{% static 'blog/img/default.jpg' %}" alt="Varsayılan Görsel" class="img-fluid rounded-start w-100 h-100 object-fit-cover">
+            {% endif %}
+        </div>
+        <div class="col-md-8 d-flex flex-column">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title mb-2">
+                    <a href="{{ blog.external_url }}"
+                        class="text-decoration-none fw-semibold blog-title-link"
+                        target="_blank">
+                        {{ blog.title }}
+                    </a>
+                    
+                </h5>
+                <p class="card-text mb-0 text-muted">
+                    {{ blog.description|striptags|slice:"0:145"|safe }}...
+                </p>
+                <div class="mt-auto">
+                    <a href="{% url 'Blog Detayları' blog.slug %}" class="btn btn-outline-turquoise btn-sm mt-3">
+                        Devamını Oku →
+                    </a>
+                    
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .blog-card {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .blog-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .blog-title-link {
+        color: #1abc9c;
+        transition: color 0.3s ease;
+    }
+    .blog-title-link:hover {
+        color: #159d86;
+        text-decoration: underline;
+    }
+    .btn-outline-turquoise {
+        border: 1px solid #1abc9c;
+        color: #1abc9c;
+        background-color: transparent;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-outline-turquoise:hover {
+        background-color: #1abc9c;
+        color: white;
+        border-color: #1abc9c;
+    }
+    
+    
+</style>
